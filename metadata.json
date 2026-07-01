@@ -1,0 +1,6 @@
+{
+  "name": "BudgetBuddy",
+  "description": "An elegant, personal fintech app for university students to track, categorize, and budget their spending from bank statements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

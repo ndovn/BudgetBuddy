@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap');
+
+@theme {
+  --font-sans: "Work Sans", "Inter", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  
+  --color-brand-bg: #F7F3EC;
+  --color-brand-card: #FDF9F2;
+  --color-brand-brown: #322214;
+  --color-brand-blue: #4E616C;
+  --color-brand-blue-soft: #D1E6F2;
+  --color-brand-amber: #E28434;
+  --color-brand-red: #BA1A1A;
+  --color-brand-green: #3B7A57;
+  --color-brand-border: #E8DED1;
+}
+
+/* Custom editorial styles */
+body {
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-brown);
+  font-family: var(--font-sans);
+}
+
+.font-editorial-heading {
+  font-family: var(--font-display);
+  color: var(--color-brand-brown);
+}
+
+.soft-shadow {
+  box-shadow: 0px 4px 20px rgba(74, 55, 40, 0.05);
+}
+
+.soft-shadow-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.soft-shadow-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 8px 30px rgba(74, 55, 40, 0.08);
+}
+
+/* Custom dashed border for upload zone matching reference */
+.upload-dashed-border {
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='24' ry='24' stroke='%23322214' stroke-width='2' stroke-dasharray='12%2c 16' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+  border-radius: 1.5rem;
+}
