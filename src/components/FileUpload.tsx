@@ -25,10 +25,46 @@ const SAMPLE_CSV = `date,description,amount
 2026-06-20,PureGym Membership,19.99
 2026-06-18,Uber Ride to Campus,8.70`;
 
+const SAMPLE_FEB_CSV = `date,description,amount
+2026-02-28,Tesco Groceries,24.50
+2026-02-27,Pret A Manger Coffee,3.80
+2026-02-25,PureGym Membership,19.99
+2026-02-24,National Express Coach ticket,15.00
+2026-02-20,Monthly Rent Landlord,550.00
+2026-02-15,Nandos Dinner with friends,22.00
+2026-02-12,Amazon Textbook Order,38.50
+2026-02-10,Netflix Subscription,10.99
+2026-02-05,Uber Ride to Campus,7.20`;
+
+const SAMPLE_MAR_CSV = `date,description,amount
+2026-03-31,Sainsburys Supermarket,41.20
+2026-03-30,Costa Coffee,4.20
+2026-03-28,Spotify Premium Subscription,9.99
+2026-03-27,PureGym Membership,19.99
+2026-03-25,Monthly Rent Landlord,550.00
+2026-03-22,Gig Concert Ticketmaster,35.00
+2026-03-18,ZARA Jeans and Hoodie,55.00
+2026-03-14,Uber Eats Pizza,18.50
+2026-03-10,Netflix Subscription,10.99
+2026-03-05,City Train ticket,14.00`;
+
+const SAMPLE_APR_CSV = `date,description,amount
+2026-04-30,Aldi Weekly Shop,28.90
+2026-04-29,Starbucks Brew,4.50
+2026-04-28,Spotify Premium Subscription,9.99
+2026-04-26,Vue Cinema Ticket,11.00
+2026-04-25,Monthly Rent Landlord,550.00
+2026-04-22,Wagamamas Dining,24.00
+2026-04-18,Uber Ride to Library,6.80
+2026-04-15,Amazon Prime Subscription,8.99
+2026-04-10,PureGym Membership,19.99
+2026-04-04,Waterstones Stationery,15.50`;
+
 export default function FileUpload({ onDataParsed }: FileUploadProps) {
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<boolean>(false);
+  const [activeSampleMonth, setActiveSampleMonth] = useState<string>('June');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Normalizes headers and returns standard row object or null if invalid
@@ -160,8 +196,17 @@ export default function FileUpload({ onDataParsed }: FileUploadProps) {
     reader.readAsText(file);
   };
 
-  const loadSampleData = () => {
-    handleCsvText(SAMPLE_CSV);
+  const loadSampleData = (month: 'June' | 'February' | 'March' | 'April') => {
+    setActiveSampleMonth(month);
+    if (month === 'June') {
+      handleCsvText(SAMPLE_CSV);
+    } else if (month === 'February') {
+      handleCsvText(SAMPLE_FEB_CSV);
+    } else if (month === 'March') {
+      handleCsvText(SAMPLE_MAR_CSV);
+    } else if (month === 'April') {
+      handleCsvText(SAMPLE_APR_CSV);
+    }
   };
 
   return (
@@ -281,25 +326,47 @@ export default function FileUpload({ onDataParsed }: FileUploadProps) {
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row gap-4 items-center">
-          <button 
-            onClick={() => fileInputRef.current?.click()}
-            className="px-8 py-3 bg-brand-brown text-white hover:bg-brand-brown/90 transition-all rounded-full font-semibold text-sm shadow-sm hover:shadow-md cursor-pointer active:scale-95"
-          >
-            Upload Statement
-          </button>
+        <div className="flex flex-col items-center gap-4 w-full">
+          <div className="flex flex-col sm:flex-row gap-4 items-center">
+            <button 
+              onClick={() => fileInputRef.current?.click()}
+              className="px-8 py-3 bg-brand-brown text-white hover:bg-brand-brown/90 transition-all rounded-full font-semibold text-sm shadow-sm hover:shadow-md cursor-pointer active:scale-95"
+            >
+              Upload Statement
+            </button>
+          </div>
 
-          <span className="text-xs font-semibold text-brand-blue tracking-wide uppercase sm:my-0 my-1">
-            or
-          </span>
-
-          <button 
-            onClick={loadSampleData}
-            className="px-8 py-3 bg-white text-brand-brown hover:bg-brand-card transition-all rounded-full font-semibold text-sm border border-brand-border shadow-sm hover:shadow-md cursor-pointer active:scale-95"
-            aria-label="Load pre-made student statement sample data"
-          >
-            Try sample data
-          </button>
+          <div className="w-full max-w-lg border-t border-brand-border/60 my-2 pt-4 text-center">
+            <span className="text-xs font-bold text-brand-blue tracking-wide uppercase block mb-3">
+              Or load pre-made student sample data
+            </span>
+            <div className="flex flex-wrap justify-center gap-2">
+              <button 
+                onClick={() => loadSampleData('February')}
+                className="px-4 py-2 bg-white hover:bg-brand-card text-brand-brown text-xs font-bold border border-brand-border rounded-full shadow-sm hover:shadow transition-all active:scale-95 cursor-pointer"
+              >
+                February Sample
+              </button>
+              <button 
+                onClick={() => loadSampleData('March')}
+                className="px-4 py-2 bg-white hover:bg-brand-card text-brand-brown text-xs font-bold border border-brand-border rounded-full shadow-sm hover:shadow transition-all active:scale-95 cursor-pointer"
+              >
+                March Sample
+              </button>
+              <button 
+                onClick={() => loadSampleData('April')}
+                className="px-4 py-2 bg-white hover:bg-brand-card text-brand-brown text-xs font-bold border border-brand-border rounded-full shadow-sm hover:shadow transition-all active:scale-95 cursor-pointer"
+              >
+                April Sample
+              </button>
+              <button 
+                onClick={() => loadSampleData('June')}
+                className="px-4 py-2 bg-white hover:bg-brand-card text-brand-brown text-xs font-bold border border-brand-border rounded-full shadow-sm hover:shadow transition-all active:scale-95 cursor-pointer"
+              >
+                June Sample (Default)
+              </button>
+            </div>
+          </div>
         </div>
 
         <p className="mt-4 text-xs font-medium text-brand-blue">
